@@ -1,0 +1,20 @@
+server:
+  address: 0.0.0.0
+  max-http-request-header-size: 16KB
+  tomcat:
+    max-http-form-post-size: 16KB
+    threads:
+      max: 40
+  servlet:
+    session:
+      cookie:
+        secure: true
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 3000
+app:
+  demo-enabled: false
+  invite-required: true
+  rate-limits: true

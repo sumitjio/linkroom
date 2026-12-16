@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: linkloom
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/linkloom;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  address: ${BIND_HOST:127.0.0.1}
+  port: ${PORT:8080}
+  error:
+    include-message: never
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SECURE_COOKIES:false}
+app:
+  demo-enabled: ${DEMO_ENABLED:true}
+  invite-required: ${INVITE_REQUIRED:false}
+  invite-code: ${INVITE_CODE:}
+  rate-limits: ${RATE_LIMITS:false}

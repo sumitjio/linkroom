@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://json.schemastore.org/render
+services:
+  - type: web
+    name: linkloom
+    runtime: docker
+    plan: 0.5c-512mb
+    region: singapore
+    numInstances: 1
+    autoDeployTrigger: checksPass
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: INVITE_CODE
+        generateValue: true
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=50
+      - key: RENDER_POSTGRES_URL
+        fromDatabase:
+          name: linkloom-db
+          property: connectionString
+      - key: DATABASE_USER
+        fromDatabase:
+          name: linkloom-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: linkloom-db
+          property: password
+
+databases:
+  - name: linkloom-db
+    plan: basic-256mb
+    region: singapore
+    postgresMajorVersion: "17"
+    ipAllowList: []
