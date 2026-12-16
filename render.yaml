@@ -3,7 +3,7 @@ services:
   - type: web
     name: linkloom
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     region: singapore
     numInstances: 1
     autoDeployTrigger: checksPass
@@ -30,7 +30,7 @@ services:
 
 databases:
   - name: linkloom-db
-    plan: basic-256mb
+    plan: free
     region: singapore
     postgresMajorVersion: "17"
     ipAllowList: []
