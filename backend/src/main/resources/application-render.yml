@@ -16,5 +16,4 @@ spring:
       connection-timeout: 3000
 app:
   demo-enabled: false
-  invite-required: true
   rate-limits: true
