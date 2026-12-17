@@ -44,7 +44,7 @@ Open [localhost:8080](http://localhost:8080). The bundled UI and API run in a si
 2. Optionally set `DEMO_ENABLED=true` for a local walkthrough.
 3. Run `docker compose up --build` from the project root and open [Linkloom at localhost:8080](http://localhost:8080).
 
-The container serves the React build and Spring API from one origin. PostgreSQL data lives in a named Docker volume. Compose binds to loopback by default. The Render Blueprint provisions a public HTTPS service with invite-only registration, request throttling, and private PostgreSQL connectivity. Follow the [launch guide](docs/launch.md) for GitHub setup and a hosted smoke test.
+The container serves the React build and Spring API from one origin. PostgreSQL data lives in a named Docker volume. Compose binds to loopback by default. The Render Blueprint provisions a public HTTPS service with open registration and request throttling. The hosted app connects to Neon PostgreSQL over TLS. Follow the [launch guide](docs/launch.md) for GitHub setup and a hosted smoke test.
 
 ## Demo in two minutes
 

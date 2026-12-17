@@ -16,21 +16,8 @@ services:
       - key: JAVA_TOOL_OPTIONS
         value: -XX:MaxRAMPercentage=50
       - key: RENDER_POSTGRES_URL
-        fromDatabase:
-          name: linkloom-db
-          property: connectionString
+        sync: false
       - key: DATABASE_USER
-        fromDatabase:
-          name: linkloom-db
-          property: user
+        sync: false
       - key: DATABASE_PASSWORD
-        fromDatabase:
-          name: linkloom-db
-          property: password
-
-databases:
-  - name: linkloom-db
-    plan: free
-    region: singapore
-    postgresMajorVersion: "17"
-    ipAllowList: []
+        sync: false
